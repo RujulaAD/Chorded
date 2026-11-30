@@ -412,7 +412,7 @@ def get_fingers_up(hand_landmarks):
 
 
 root = tk.Tk()
-root.title('Chorded')
+root.title('Chorded by Rujula')
 root.geometry('1240x760')
 root.minsize(1160, 640)
 root.configure(bg=background_color)
@@ -430,7 +430,7 @@ style.configure(
 
 header = tk.Label(
     root,
-    text='CHORDED',
+    text='CHORDED by Rujula',
     bg=background_color,
     fg=text_color,
     font=('Segoe UI', 18, 'bold'),
