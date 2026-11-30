@@ -144,7 +144,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="header">
-        <h1 className="title">CHORDED</h1>
+        <h1 className="title">CHORDED by Rujula</h1>
         <button
           type="button"
           className="instrument-toggle"
