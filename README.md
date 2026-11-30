@@ -2,7 +2,20 @@
 
 Chorded is a Python webcam instrument. MediaPipe detects hand gestures, and the app plays MIDI chords through a Tkinter interface with the camera preview and song chord map in one window. This makes music creation accessible to individuals without access to physical instruments or financial resources by turning simple hand gestures into rich musical chords.
 
-## Requirements
+## Try It in Your Browser
+
+**Live app: [chorded-rujula.vercel.app](https://chorded-rujula.vercel.app)**
+
+The web version in `web/` runs entirely in the browser (webcam, hand tracking, chord logic, and audio), with no install or Python needed. It needs a webcam, camera permission, and an internet connection to load the hand-tracking model and instrument sounds. Use the **Guitar / Piano** toggle in the header to switch instruments.
+
+To run the web version locally (requires Node.js):
+
+```powershell
+npm --prefix web install
+npm --prefix web run dev
+```
+
+## Desktop App Requirements
 
 - Python 3.11 is recommended; it is the version used to run this project.
 - A webcam.
