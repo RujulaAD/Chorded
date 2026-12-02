@@ -27,6 +27,8 @@ export default function App() {
   const [chords, setChords] = useState<ParsedChord[]>([]);
   // chord key -> index into GESTURE_SLOTS
   const [selections, setSelections] = useState<Record<string, number>>({});
+  // The selections currently in effect; the edit button only appears when these differ.
+  const [appliedSelections, setAppliedSelections] = useState<Record<string, number>>({});
   const [status, setStatus] = useState('Load a song chord list to begin.');
   const [instrument, setInstrument] = useState<InstrumentName>('guitar');
 
@@ -70,6 +72,7 @@ export default function App() {
     songGestures.current = updatedMap;
     appliedChords.current = currentChords;
     appliedGestures.current = gestures;
+    setAppliedSelections(currentSelections);
     const mappingText = [...updatedMap.entries()].map(([gesture, { label }]) => `${gesture}: ${label}`).join(', ');
     setStatus(`Mapping active: ${mappingText}`);
   };
@@ -88,6 +91,8 @@ export default function App() {
     setSelections(defaults);
     applyGestureMap(parsed, defaults);
   };
+
+  const hasUnappliedEdits = chords.some((chord) => selections[chord.key] !== appliedSelections[chord.key]);
 
   const onApply = () => {
     audioEngine.unlock();
@@ -168,11 +173,18 @@ export default function App() {
             value={entry}
             onChange={(event) => setEntry(event.target.value)}
             onKeyDown={(event) => event.key === 'Enter' && loadChords()}
+            placeholder="C, Am, F#sus4, Bb7"
             spellCheck={false}
           />
           <button type="button" className="button" onClick={loadChords}>
             Load chords
           </button>
+          {chords.length > 0 && (
+            <p className="hint">
+              Each pair is how many fingers you hold up on your two hands. Order doesn&rsquo;t matter: either hand
+              can show either number. Show two fists or lower your hands to stop.
+            </p>
+          )}
 
           <div className="mapping-rows">
             {chords.map((chord) => (
@@ -195,9 +207,11 @@ export default function App() {
             ))}
           </div>
 
-          <button type="button" className="button apply-button" onClick={onApply}>
-            Apply gesture map
-          </button>
+          {hasUnappliedEdits && (
+            <button type="button" className="button apply-button" onClick={onApply}>
+              Edit gesture map
+            </button>
+          )}
           <div className="status" role="status">
             {status}
           </div>
